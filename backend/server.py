@@ -130,13 +130,6 @@ async def get_restaurants(
     restaurants = await db.restaurants.find(query, {"_id": 0}).limit(limit).to_list(limit)
     return restaurants
 
-@api_router.get("/restaurants/{restaurant_id}", response_model=Restaurant)
-async def get_restaurant(restaurant_id: str):
-    restaurant = await db.restaurants.find_one({"id": restaurant_id}, {"_id": 0})
-    if not restaurant:
-        raise HTTPException(status_code=404, detail="Restaurant not found")
-    return Restaurant(**restaurant)
-
 @api_router.get("/restaurants/nearby", response_model=List[Restaurant])
 async def get_nearby_restaurants(
     lat: float = Query(..., description="User latitude"),
@@ -159,6 +152,13 @@ async def get_nearby_restaurants(
     
     nearby.sort(key=lambda x: x.get('distance', 999))
     return nearby[:limit]
+
+@api_router.get("/restaurants/{restaurant_id}", response_model=Restaurant)
+async def get_restaurant(restaurant_id: str):
+    restaurant = await db.restaurants.find_one({"id": restaurant_id}, {"_id": 0})
+    if not restaurant:
+        raise HTTPException(status_code=404, detail="Restaurant not found")
+    return Restaurant(**restaurant)
 
 @api_router.get("/recommendations/best-rated", response_model=List[Restaurant])
 async def get_best_rated(limit: int = 5):
