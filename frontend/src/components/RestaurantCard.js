@@ -75,22 +75,23 @@ export const RestaurantCard = ({ restaurant, onAddToCompare }) => {
             {restaurant.reviews_count} reviews
           </div>
         </div>
+        {onAddToCompare && (
+          <div className="p-6 pt-0">
+            <button
+              onClick={(e) => {
+                e.preventDefault();
+                onAddToCompare(restaurant);
+              }}
+              className="w-full bg-primary text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-primary/90 transition-all"
+              data-testid="add-to-compare-btn"
+            >
+              Add to Compare
+            </button>
+          </div>
+        )}
       </Link>
 
-      {onAddToCompare && (
-        <div className="absolute bottom-4 right-4">
-          <button
-            onClick={(e) => {
-              e.preventDefault();
-              onAddToCompare(restaurant);
-            }}
-            className="bg-primary text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-primary/90 transition-all"
-            data-testid="add-to-compare-btn"
-          >
-            Compare
-          </button>
-        </div>
-      )}
+      
     </motion.div>
   );
 };
